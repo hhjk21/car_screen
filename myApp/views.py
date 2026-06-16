@@ -2,10 +2,22 @@ from django.shortcuts import render
 from django.http import JsonResponse, HttpResponse
 from .utils import getPublicData
 from .utils import getCenterData
+from .utils import getCenterLeftData
+from .utils import getWordCloudData
 
 def center(request):
     if request.method == 'GET':
         data = getCenterData.getBaseData()
+        return JsonResponse(data)
+
+def centerLeft1(request):
+    if request.method == 'GET':
+        data = getCenterLeftData.getPieBrandData()
+        return JsonResponse(data)
+
+def centerLeft2(request):
+    if request.method == 'GET':
+        data = getWordCloudData.getWordCloudData()
         return JsonResponse(data)
 #         cars = list(getPublicData.getAllCars())
 #         result = {

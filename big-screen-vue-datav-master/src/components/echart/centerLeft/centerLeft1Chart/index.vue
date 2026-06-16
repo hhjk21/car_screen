@@ -9,25 +9,36 @@ import Chart from './chart.vue';
 export default {
   data () {
     return {
-      cdata: {
-        xData: ["data1", "data2", "data3", "data4", "data5", "data6"],
-        seriesData: [
-          { value: 10, name: "data1" },
-          { value: 5, name: "data2" },
-          { value: 15, name: "data3" },
-          { value: 25, name: "data4" },
-          { value: 20, name: "data5" },
-          { value: 35, name: "data6" }
-        ]
-      }
+      cdata: []
     }
   },
   components: {
     Chart,
   },
   mounted () {
+    this.fetchData()
   },
   methods: {
+    async fetchData() {
+      try {
+        const res = await this.$http.get('myApp/centerLeft1')
+        if (res.data.lastPieList) {
+          this.cdata = res.data.lastPieList.slice(0, 8)
+        }
+      } catch (error) {
+        console.error('获取品牌销量数据失败：', error)
+        this.cdata = [
+          { value: 15, name: "比亚迪" },
+          { value: 12, name: "特斯拉" },
+          { value: 10, name: "吉利" },
+          { value: 8, name: "五菱" },
+          { value: 6, name: "大众" },
+          { value: 5, name: "丰田" },
+          { value: 4, name: "本田" },
+          { value: 3, name: "小鹏" }
+        ]
+      }
+    }
   }
 }
 </script>

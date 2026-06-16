@@ -9,56 +9,43 @@ import Chart from './chart.vue';
 export default {
   data () {
     return {
-      cdata: [
-        {
-          // 名字需要与 “common/map/fujian.js” 地图数据文件里面定义的一一对应，不能是 “福州” 或者 “闽” 之类的缩写
-          name: '福州市',
-          value: 10,
-          elseData:{
-            // 这里放置地图 tooltip 里想显示的数据
-          }
-        },
-        {
-          name: '厦门市',
-          value: 9,
-        },
-        {
-          name: '漳州市',
-          value: 8,
-        },
-        {
-          name: '泉州市',
-          value: 7,
-        },
-        {
-          name: '三明市',
-          value: 6,
-        },
-        {
-          name: '莆田市',
-          value: 5,
-        },
-        {
-          name: '南平市',
-          value: 4,
-        },
-        {
-          name: '龙岩市',
-          value: 3,
-        },
-        {
-          name: '宁德市',
-          value: 2,
-        }
-      ]
+      cdata: []
     }
   },
   components: {
     Chart,
   },
   mounted () {
+    this.fetchData()
   },
   methods: {
+    async fetchData() {
+      try {
+        const res = await this.$http.get('myApp/centerLeft2/')
+        if (res.data.wordCloudData) {
+          this.cdata = res.data.wordCloudData
+        }
+      } catch (error) {
+        console.error('获取词云数据失败：', error)
+        this.cdata = [
+          { name: '比亚迪 秦', value: 236129 },
+          { name: '大众 朗逸', value: 144792 },
+          { name: '丰田 卡罗拉', value: 132140 },
+          { name: '吉利 银河', value: 90530 },
+          { name: '特斯拉 Model Y', value: 87620 },
+          { name: '五菱 海鸥', value: 82410 },
+          { name: '本田 CR-V', value: 76350 },
+          { name: '小鹏 P7', value: 68240 },
+          { name: '宝马 3系', value: 59430 },
+          { name: '奔驰 C级', value: 54280 },
+          { name: '奥迪 A4L', value: 48760 },
+          { name: '理想 L6', value: 45320 },
+          { name: '蔚来 ES6', value: 38920 },
+          { name: '问界 M7', value: 35680 },
+          { name: '小米 SU7', value: 32450 }
+        ]
+      }
+    }
   }
 }
 </script>

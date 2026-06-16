@@ -3,7 +3,7 @@
 </template>
 
 <script>
-import tdTheme from './theme.json' // 引入默认主题
+import tdTheme from './theme.json'
 import '../map/fujian.js'
 
 export default {
@@ -38,25 +38,31 @@ export default {
   watch: {
     options: {
       handler (options) {
-        // 设置true清空echart缓存
-        this.chart.setOption(options, true)
+        if (this.chart) {
+          this.chart.setOption(options, true)
+        }
       },
       deep: true
     }
   },
   mounted () {
-    this.$echarts.registerTheme('tdTheme', tdTheme); // 覆盖默认主题
-    this.initChart();
+    this.$echarts.registerTheme('tdTheme', tdTheme)
+    this.initChart()
   },
   beforeDestroy () {
-    this.chart.dispose()
-    this.chart = null
+    if (this.chart) {
+      this.chart.dispose()
+      this.chart = null
+    }
   },
   methods: {
     initChart () {
-      // 初始化echart
-      this.chart = this.$echarts.init(this.$el, 'tdTheme')
-      this.chart.setOption(this.options, true)
+      try {
+        this.chart = this.$echarts.init(this.$el, 'tdTheme')
+        this.chart.setOption(this.options, true)
+      } catch (error) {
+        console.error('ECharts init error:', error)
+      }
     }
   }
 }

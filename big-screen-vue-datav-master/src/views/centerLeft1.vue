@@ -6,27 +6,22 @@
           <icon name="chart-bar" class="text-icon"></icon>
         </span>
         <div class="d-flex">
-          <span class="fs-xl text mx-2">任务通过率</span>
+          <span class="fs-xl text mx-2">品牌销量占比</span>
           <dv-decoration-3 class="dv-dec-3" />
         </div>
       </div>
       <div class="d-flex jc-center">
         <CenterLeft1Chart />
       </div>
-      <!-- 4个主要的数据 -->
       <div class="bottom-data">
         <div
           class="item-box mt-2"
           v-for="(item, index) in numberData"
           :key="index"
         >
-          <div class="d-flex">
-            <span class="coin">￥</span>
-            <dv-digital-flop class="dv-digital-flop" :config="item.number" />
-          </div>
-          <p class="text" style="text-align: center;">
+          <dv-digital-flop class="dv-digital-flop" :config="item.number" />
+          <p class="text">
             {{ item.text }}
-            <span class="colorYellow">(件)</span>
           </p>
         </div>
       </div>
@@ -41,52 +36,60 @@ export default {
     return {
       numberData: [
         {
+          key: 'todayBuild',
           number: {
-            number: [15],
-            toFixed: 1,
-            textAlign: 'left',
+            number: [0],
+            toFixed: 0,
+            textAlign: 'center',
             content: '{nt}',
             style: {
-              fontSize: 24
+              fontSize: 20,
+              color: '#ffdb5c'
             }
           },
-          text: '今日构建总量'
+          text: '今日新增车型'
         },
         {
+          key: 'totalCompleted',
           number: {
-            number: [1144],
-            toFixed: 1,
-            textAlign: 'left',
+            number: [0],
+            toFixed: 0,
+            textAlign: 'center',
             content: '{nt}',
             style: {
-              fontSize: 24
+              fontSize: 20,
+              color: '#ffdb5c'
             }
           },
-          text: '总共完成数量'
+          text: '车辆总数'
         },
         {
+          key: 'compiling',
           number: {
-            number: [361],
-            toFixed: 1,
-            textAlign: 'left',
+            number: [0],
+            toFixed: 0,
+            textAlign: 'center',
             content: '{nt}',
             style: {
-              fontSize: 24
+              fontSize: 20,
+              color: '#ffdb5c'
             }
           },
-          text: '正在编译数量'
+          text: '待上市车型'
         },
         {
+          key: 'failed',
           number: {
-            number: [157],
-            toFixed: 1,
-            textAlign: 'left',
+            number: [0],
+            toFixed: 0,
+            textAlign: 'center',
             content: '{nt}',
             style: {
-              fontSize: 24
+              fontSize: 20,
+              color: '#ffdb5c'
             }
           },
-          text: '未通过数量'
+          text: '销量欠佳车型'
         }
       ]
     }
@@ -95,18 +98,26 @@ export default {
     CenterLeft1Chart
   },
   mounted() {
-    this.changeTiming()
+    this.fetchData()
   },
   methods: {
-    changeTiming() {
-      setInterval(() => {
-        this.changeNumber()
-      }, 3000)
+    async fetchData() {
+      try {
+        const res = await this.$http.get('myApp/centerLeft1')
+        if (res.data) {
+          this.updateNumberData(res.data)
+        }
+      } catch (error) {
+        console.error('获取数据失败：', error)
+      }
     },
-    changeNumber() {
-      this.numberData.forEach((item, index) => {
-        item.number.number[0] += ++index
-        item.number = { ...item.number }
+    updateNumberData(data) {
+      this.numberData.forEach(item => {
+        const key = item.key
+        if (data[key] !== undefined && data[key] !== null) {
+          item.number.number[0] = data[key]
+          item.number = { ...item.number }
+        }
       })
     }
   }
@@ -128,6 +139,8 @@ $box-height: 410px;
   }
   .text {
     color: #c3cbde;
+    font-size: 12px;
+    margin-top: 2px;
   }
   .dv-dec-3 {
     position: relative;
@@ -137,31 +150,19 @@ $box-height: 410px;
   }
 
   .bottom-data {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    padding: 0 5px;
     .item-box {
-      & > div {
-        padding-right: 5px;
-      }
-      font-size: 14px;
-      float: right;
-      position: relative;
-      width: 50%;
-      color: #d3d6dd;
+      width: 48%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       .dv-digital-flop {
-        width: 120px;
-        height: 30px;
-      }
-      // 金币
-      .coin {
-        position: relative;
-        top: 6px;
-        font-size: 20px;
-        color: #ffc107;
-      }
-      .colorYellow {
-        color: yellowgreen;
-      }
-      p {
-        text-align: center;
+        width: 110px;
+        height: 28px;
       }
     }
   }
