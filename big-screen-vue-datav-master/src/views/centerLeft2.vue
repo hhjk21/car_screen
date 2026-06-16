@@ -6,11 +6,11 @@
           <icon name="chart-pie" class="text-icon"></icon>
         </span>
         <div class="d-flex">
-          <span class="fs-xl text mx-2">地图数据</span>
+          <span class="fs-xl text mx-2">品牌词云</span>
           <dv-decoration-1 class="dv-dec-1" />
         </div>
       </div>
-      <div class="d-flex jc-center">
+      <div class="chart-container">
         <CenterLeft2Chart />
       </div>
     </div>
@@ -37,6 +37,8 @@ export default {
   .bg-color-black {
     height: $box-height - 30px;
     border-radius: 10px;
+    display: flex;
+    flex-direction: column;
   }
   .text {
     color: #c3cbde;
@@ -46,6 +48,13 @@ export default {
     width: 100px;
     height: 20px;
     top: -3px;
+  }
+  .chart-container {
+    flex: 1;
+    width: 100%;
+    min-height: 320px;
+    padding: 8px;
+    box-sizing: border-box;
   }
   .chart-box {
     margin-top: 16px;
