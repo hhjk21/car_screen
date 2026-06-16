@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+ENV/
+env/
+.venv/
+
+# Django
+*.log
+db.sqlite3
+*.pot
+*.pyc
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Frontend (Node)
+big-screen-vue-datav-master/node_modules/
+big-screen-vue-datav-master/dist/
+*.tsbuildinfo
+
+# OS
+.DS_Store
+Thumbs.db
