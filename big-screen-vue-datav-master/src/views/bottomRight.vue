@@ -6,7 +6,7 @@
           <icon name="chart-area" class="text-icon"></icon>
         </span>
         <div class="d-flex">
-          <span class="fs-xl text mx-2">工单修复以及满意度统计图</span>
+          <span class="fs-xl text mx-2">汽车排行榜</span>
           <div class="decoration2">
             <dv-decoration-2 :reverse="true" style="width:5px;height:6rem;" />
           </div>
@@ -30,10 +30,10 @@
               <p>{{car.carName}}</p>
               <p>{{car.manufacturer}}/{{ car.model }}</p>
             </div>
-            <div>{{car.price}}</div>
-            <div>{{car.trend}}</div>
-            <div>{{car.warrantyTime}}</div>
-            <div>{{car.listTime}}</div>
+            <div class="list_price">{{car.price}}万元</div>
+            <div class="list_volume">{{car.volume}}辆</div>
+            <div class="list_insure">{{car.insure}}</div>
+            <div class="list_marketTime">{{car.marketTime}}</div>
           </li>
         </ul>
       </div>
@@ -93,6 +93,27 @@ $box-width: 100%;
     text-align:center;
     line-height:30px;
   }
+  .car_rank .list_index {
+    font-size:21px;
+    line-height:70px;
+    font-weight:bold;
   }
+  .car_rank .list_img {
+    width:156px;
+    height:80px;
+  }
+  .car_rank .list_price {
+    font-size:60px;
+  }
+  .car_rank .list_volume {
+    font-size:60px;
+  }
+  .car_rank .list_insure {
+    font-size:60px;
+  }
+  .car_rank .list_marketTime {
+    font-size:60px;
+  }
+}
 }
 </style>
