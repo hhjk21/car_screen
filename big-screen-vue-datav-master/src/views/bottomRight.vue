@@ -81,9 +81,14 @@ $box-width: 100%;
   .bg-color-black {
     height: $box-height - 30px;
     border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
   }
   .text {
-    color: #c3cbde;
+    color: #3EACE5;
+    font-size: 16px;
+    font-weight: bold;
   }
   //下滑线动态
   .decoration2 {

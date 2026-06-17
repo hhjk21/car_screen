@@ -39,9 +39,12 @@ export default {
     border-radius: 10px;
     display: flex;
     flex-direction: column;
+    overflow: hidden;
   }
   .text {
     color: #c3cbde;
+    font-size: 16px;
+    font-weight: bold;
   }
   .dv-dec-1 {
     position: relative;
