@@ -6,7 +6,7 @@ def getBottomLeftData():
     - category: 品牌列表（按销量降序）
     - barData: 品牌当前总销量
     - lineData: 品牌车型数（作为对比维度）
-    - rateData: 同比增长率（基于平均值计算）
+    - rateData: 偏离度（基于平均值计算）
     """
     cars = list(getAllCars())
     if not cars:
@@ -33,7 +33,7 @@ def getBottomLeftData():
                             key=lambda x: x[1],
                             reverse=True)[:15]
 
-    # 3. 计算平均值，用于生成增长率
+    # 3. 计算平均值，用于生成偏离度
     if sorted_brands:
         avg_volume = sum(v for _, v in sorted_brands) / len(sorted_brands)
     else:
@@ -49,7 +49,7 @@ def getBottomLeftData():
         barData.append(volume)
         # 车型数作为背景柱
         lineData.append(brand_count.get(brand, 0))
-        # 增长率 = (当前销量 - 平均值) / 平均值
+        # 偏离度 = (当前销量 - 平均值) / 平均值
         if avg_volume > 0:
             rate = (volume - avg_volume) / avg_volume
             rateData.append(round(rate, 2))

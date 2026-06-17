@@ -51,7 +51,7 @@ export default {
             formatter: function(params) {
               let result = `<div style="padding:4px 8px;font-weight:bold;color:#ffdb5c;">${params[0].name}</div>`
               params.forEach(item => {
-                let value = item.seriesName === '增长率'
+                let value = item.seriesName === '偏离度'
                   ? (item.value * 100).toFixed(1) + '%'
                   : item.value.toLocaleString()
                 result += `<div style="margin-top:4px;">
@@ -63,7 +63,7 @@ export default {
             }
           },
           legend: {
-            data: ["销量", "车型数", "增长率"],
+            data: ["销量", "车型数", "偏离度"],
             textStyle: {
               color: "#B4B4B4"
             },
@@ -126,7 +126,7 @@ export default {
             },
             {
               type: "value",
-              name: "增长率(%)",
+            name: "偏离度(%)",
               nameTextStyle: {
                 color: "#B4B4B4",
                 fontSize: 10
@@ -145,7 +145,7 @@ export default {
           ],
           series: [
             {
-              name: "增长率",
+              name: "偏离度",
               type: "line",
               smooth: true,
               showAllSymbol: true,
