@@ -6,6 +6,7 @@ from .utils import getCenterLeftData
 from .utils import getWordCloudData
 from .utils import getBottomLeftData
 from .utils import getCenterRightData
+from .utils import getCenterRight1Data
 
 def center(request):
     if request.method == 'GET':
@@ -20,6 +21,11 @@ def centerLeft1(request):
 def centerLeft2(request):
     if request.method == 'GET':
         data = getWordCloudData.getWordCloudData()
+        return JsonResponse(data)
+
+def centerRight1(request):
+    if request.method == 'GET':
+        data = getCenterRight1Data.getCenterRight1Data()
         return JsonResponse(data)
 
 def centerRight2(request):
