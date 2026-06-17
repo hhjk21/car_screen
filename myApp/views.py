@@ -4,6 +4,7 @@ from .utils import getPublicData
 from .utils import getCenterData
 from .utils import getCenterLeftData
 from .utils import getWordCloudData
+from .utils import getBottomLeftData
 
 def center(request):
     if request.method == 'GET':
@@ -18,6 +19,11 @@ def centerLeft1(request):
 def centerLeft2(request):
     if request.method == 'GET':
         data = getWordCloudData.getWordCloudData()
+        return JsonResponse(data)
+
+def bottomLeft(request):
+    if request.method == 'GET':
+        data = getBottomLeftData.getBottomLeftData()
         return JsonResponse(data)
 #         cars = list(getPublicData.getAllCars())
 #         result = {

@@ -10,111 +10,9 @@ export default {
   data () {
     return {
       cdata: {
-        category: [
-          "市区",
-          "万州",
-          "江北",
-          "南岸",
-          "北碚",
-          "綦南",
-          "长寿",
-          "永川",
-          "璧山",
-          "江津",
-          "城口",
-          "大足",
-          "垫江",
-          "丰都",
-          "奉节",
-          "合川",
-          "江津区",
-          "开州",
-          "南川",
-          "彭水",
-          "黔江",
-          "石柱",
-          "铜梁",
-          "潼南",
-          "巫山",
-          "巫溪",
-          "武隆",
-          "秀山",
-          "酉阳",
-          "云阳",
-          "忠县",
-          "川东",
-          "检修"
-        ],
-        lineData: [
-          18092,
-          20728,
-          24045,
-          28348,
-          32808,
-          36097,
-          39867,
-          44715,
-          48444,
-          50415,
-          56061,
-          62677,
-          59521,
-          67560,
-          18092,
-          20728,
-          24045,
-          28348,
-          32808,
-          36097,
-          39867,
-          44715,
-          48444,
-          50415,
-          36097,
-          39867,
-          44715,
-          48444,
-          50415,
-          50061,
-          32677,
-          49521,
-          32808
-        ],
-        barData: [
-          4600,
-          5000,
-          5500,
-          6500,
-          7500,
-          8500,
-          9900,
-          12500,
-          14000,
-          21500,
-          23200,
-          24450,
-          25250,
-          33300,
-          4600,
-          5000,
-          5500,
-          6500,
-          7500,
-          8500,
-          9900,
-          22500,
-          14000,
-          21500,
-          8500,
-          9900,
-          12500,
-          14000,
-          21500,
-          23200,
-          24450,
-          25250,
-          7500
-        ],
+        category: [],
+        lineData: [],
+        barData: [],
         rateData: []
       }
     };
@@ -123,16 +21,37 @@ export default {
     Chart,
   },
   mounted () {
-    this.setData();
+    this.fetchData()
   },
   methods: {
-    // 根据自己的业务情况修改
-    setData () {
-      for (let i = 0; i < this.cdata.barData.length -1; i++) {
-        let rate = this.cdata.barData[i] / this.cdata.lineData[i];
-        this.cdata.rateData.push(rate.toFixed(2));
+    async fetchData () {
+      try {
+        const res = await this.$http.get('myApp/bottomLeft/')
+        if (res.data && res.data.category) {
+          this.cdata = {
+            category: res.data.category,
+            lineData: res.data.lineData,
+            barData: res.data.barData,
+            rateData: res.data.rateData
+          }
+          console.log('bottomLeft 品牌销量数据：', this.cdata)
+        } else {
+          this.useMockData()
+        }
+      } catch (error) {
+        console.error('获取品牌销量数据失败：', error)
+        this.useMockData()
       }
     },
+    useMockData () {
+      // 兜底数据
+      this.cdata = {
+        category: ['比亚迪', '大众', '丰田', '吉利', '特斯拉', '五菱', '本田', '小鹏', '宝马', '奔驰', '奥迪', '理想', '蔚来', '问界', '小米'],
+        barData: [236129, 144792, 132140, 90530, 87620, 82410, 76350, 68240, 59430, 54280, 48760, 45320, 38920, 35680, 32450],
+        lineData: [12, 15, 14, 10, 6, 5, 11, 8, 9, 7, 6, 5, 4, 3, 2],
+        rateData: [0.85, 0.32, 0.21, 0.05, 0.02, -0.04, -0.08, -0.12, -0.18, -0.22, -0.28, -0.32, -0.38, -0.42, -0.46]
+      }
+    }
   }
 };
 </script>
