@@ -1,10 +1,11 @@
 <template>
-  <div>
+  <div ref="chartRef">
     <Echart
       :options="options"
       id="centreLeft1Chart"
       height="200px"
       width="260px"
+      ref="echartRef"
     ></Echart>
   </div>
 </template>
@@ -15,6 +16,9 @@ export default {
   data () {
     return {
       options: {},
+      currentIndex: 0,
+      timer: null,
+      chartInstance: null
     };
   },
   components: {
@@ -25,6 +29,49 @@ export default {
       type: Array,
       default: () => []
     },
+  },
+  mounted() {
+    this.$nextTick(() => {
+      this.startAutoPlay()
+    })
+  },
+  beforeDestroy() {
+    this.stopAutoPlay()
+  },
+  methods: {
+    startAutoPlay() {
+      this.stopAutoPlay()
+      if (this.cdata.length <= 1) return
+      this.timer = setInterval(() => {
+        this.currentIndex = (this.currentIndex + 1) % this.cdata.length
+        this.highlightItem(this.currentIndex)
+      }, 2000)
+    },
+    stopAutoPlay() {
+      if (this.timer) {
+        clearInterval(this.timer)
+        this.timer = null
+      }
+    },
+    highlightItem(index) {
+      const chart = this.$refs.echartRef
+      if (chart && chart.chart) {
+        chart.chart.dispatchAction({
+          type: 'downplay',
+          seriesIndex: 0
+        })
+        chart.chart.dispatchAction({
+          type: 'highlight',
+          seriesIndex: 0,
+          dataIndex: index
+        })
+        chart.chart.dispatchAction({
+          type: 'showTip',
+          seriesIndex: 0,
+          dataIndex: index
+        })
+      }
+    }
   },
   watch: {
     cdata: {
@@ -76,12 +123,19 @@ export default {
                   show: true,
                   fontSize: 12,
                   fontWeight: "bold"
+                },
+                itemStyle: {
+                  shadowBlur: 10,
+                  shadowOffsetX: 0,
+                  shadowColor: 'rgba(0, 0, 0, 0.5)'
                 }
               },
               data: newData
             }
           ]
         }
+        this.currentIndex = 0
+        this.startAutoPlay()
       },
       immediate: true,
       deep: true

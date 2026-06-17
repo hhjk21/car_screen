@@ -5,6 +5,7 @@
       id="centerRight2Chart"
       :height="chartHeight"
       width="100%"
+      ref="echartRef"
     ></Echart>
   </div>
 </template>
@@ -15,7 +16,9 @@ export default {
   data () {
     return {
       options: {},
-      chartHeight: '180px'
+      chartHeight: '180px',
+      currentIndex: 0,
+      timer: null
     };
   },
   components: {
@@ -32,26 +35,50 @@ export default {
       setTimeout(() => {
         this.updateChart()
         this.updateHeight()
+        this.startAutoPlay()
       }, 100)
     })
     window.addEventListener('resize', this.handleResize)
   },
   beforeDestroy () {
     window.removeEventListener('resize', this.handleResize)
-  },
-  watch: {
-    cdata: {
-      handler () {
-        this.$nextTick(() => {
-          setTimeout(() => {
-            this.updateChart()
-          }, 100)
-        })
-      },
-      deep: true
-    }
+    this.stopAutoPlay()
   },
   methods: {
+    startAutoPlay() {
+      this.stopAutoPlay()
+      const data = this.cdata
+      if (!data || !data.pieData || data.pieData.length <= 1) return
+      this.timer = setInterval(() => {
+        this.currentIndex = (this.currentIndex + 1) % data.pieData.length
+        this.highlightItem(this.currentIndex)
+      }, 2000)
+    },
+    stopAutoPlay() {
+      if (this.timer) {
+        clearInterval(this.timer)
+        this.timer = null
+      }
+    },
+    highlightItem(index) {
+      const chart = this.$refs.echartRef
+      if (chart && chart.chart) {
+        chart.chart.dispatchAction({
+          type: 'downplay',
+          seriesIndex: 0
+        })
+        chart.chart.dispatchAction({
+          type: 'highlight',
+          seriesIndex: 0,
+          dataIndex: index
+        })
+        chart.chart.dispatchAction({
+          type: 'showTip',
+          seriesIndex: 0,
+          dataIndex: index
+        })
+      }
+    },
     updateHeight () {
       const wrapper = this.$el.querySelector('.pie-chart-wrapper')
       if (wrapper) {
@@ -122,6 +149,11 @@ export default {
                 formatter: function (params) {
                   return params.percent + '%\n' + params.name
                 }
+              },
+              itemStyle: {
+                shadowBlur: 10,
+                shadowOffsetX: 0,
+                shadowColor: 'rgba(0, 0, 0, 0.5)'
               }
             },
             labelLine: { show: false },
@@ -129,6 +161,8 @@ export default {
           }
         ]
       }
+      this.currentIndex = 0
+      this.startAutoPlay()
     }
   }
 };
