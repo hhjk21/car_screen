@@ -5,6 +5,7 @@ urlpatterns =[
     path('center/', views.center, name='center'),
     path('centerLeft1/', views.centerLeft1, name='centerLeft1'),
     path('centerLeft2/', views.centerLeft2, name='centerLeft2'),
+    path('centerRight2/', views.centerRight2, name='centerRight2'),
     path('bottomLeft/', views.bottomLeft, name='bottomLeft'),
     # path('centerLeft/', views.centerLeft, name='centerLeft'),
     # path('centerRight/<int:energyType>',views.centerRight, name='centerRight'),
