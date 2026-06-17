@@ -7,6 +7,7 @@ from .utils import getWordCloudData
 from .utils import getBottomLeftData
 from .utils import getCenterRightData
 from .utils import getCenterRight1Data
+from .utils import getBottomRightData
 
 def center(request):
     if request.method == 'GET':
@@ -36,6 +37,11 @@ def centerRight2(request):
 def bottomLeft(request):
     if request.method == 'GET':
         data = getBottomLeftData.getBottomLeftData()
+        return JsonResponse(data)
+
+def bottomRight(request):
+    if request.methon == 'GET':
+        data = getBottomRightData.getRankData()
         return JsonResponse(data)
 #         cars = list(getPublicData.getAllCars())
 #         result = {
