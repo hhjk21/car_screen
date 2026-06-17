@@ -40,9 +40,9 @@ def bottomLeft(request):
         return JsonResponse(data)
 
 def bottomRight(request):
-    if request.methon == 'GET':
-        data = getBottomRightData.getRankData()
-        return JsonResponse(data)
+    if request.method == 'GET':
+        data = getBottomRightData.getBottomRightData()
+        return JsonResponse(data, safe=False)
 #         cars = list(getPublicData.getAllCars())
 #         result = {
 #             'sumCar': len(cars),

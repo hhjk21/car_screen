@@ -42,10 +42,30 @@
 </template>
 
 <script>
-import BottomRightChart from '@/components/echart/bottom/bottomRightChart'
 export default {
-  components: {
-    BottomRightChart,
+  data() {
+    return {
+      carData: []
+    }
+  },
+  mounted() {
+    this.fetchData()
+  },
+  methods: {
+    fetchData() {
+      this.$http.get('myApp/bottomRight/').then(res => {
+        if (res && res.data) {
+          this.carData = res.data
+        }
+      }).catch(err => {
+        console.warn('bottomRight 接口异常，使用 mock 数据', err)
+        this.carData = [
+          { rank: 1, carImg: '', carName: '星愿', manufacturer: '吉利银河', model: '纯电动', price: '6.58-9.48', volume: '44274', insure: '3年/10万公里', marketTime: '2024-10' },
+          { rank: 2, carImg: '', carName: 'Model Y', manufacturer: '特斯拉', model: '纯电动', price: '26.35-31.35', volume: '30766', insure: '4年/8万公里', marketTime: '2021-01' },
+          { rank: 3, carImg: '', carName: '五菱宏光MINIEV', manufacturer: '五菱', model: '纯电动', price: '3.58-5.08', volume: '27337', insure: '3年/6万公里', marketTime: '2020-07' }
+        ]
+      })
+    }
   }
 };
 </script>
@@ -91,28 +111,18 @@ $box-width: 100%;
     cursor:pointer;
     margin-left:23px;
     text-align:center;
-    line-height:30px;
+    line-height:35px;
+    font-size:14px;
+    color:#c3cbde;
   }
-  .car_rank .list_index {
-    font-size:21px;
-    line-height:70px;
+  .car_rank li:first-child {
     font-weight:bold;
+    font-size:16px;
+    color:#3EACE5;
   }
   .car_rank .list_img {
     width:156px;
     height:80px;
-  }
-  .car_rank .list_price {
-    font-size:60px;
-  }
-  .car_rank .list_volume {
-    font-size:60px;
-  }
-  .car_rank .list_insure {
-    font-size:60px;
-  }
-  .car_rank .list_marketTime {
-    font-size:60px;
   }
 }
 }
